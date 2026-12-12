@@ -1,0 +1,5 @@
+PROGRAM HELLOWORLD;
+{$MODE OBJFPC}{$H+}{$CODEPAGE UTF8}{$R+}{$Q+}
+BEGIN
+  WRITELN('Hello, world!');
+END.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Transpile Python to Pascal directly in your browser.">
+  <meta name="theme-color" content="#f1f5f0">
+  <title>PYtoPAS · Python to Pascal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css?v=5">
+  <script src="./app.js?v=6" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">&gt;_</span> PYtoPAS</div>
+      <span class="course">Compilation Technique <span aria-hidden="true">/</span> Project 2</span>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Python to <span>Pascal</span></h1>
+    </section>
+
+    <section class="source-controls" aria-label="Python source">
+      <div class="source-tabs" role="tablist" aria-label="Choose a source">
+        <button class="source-tab" id="upload-tab" type="button" role="tab" aria-selected="true" aria-controls="upload-panel">Upload</button>
+        <button class="source-tab" id="examples-tab" type="button" role="tab" aria-selected="false" aria-controls="examples-panel" tabindex="-1">Examples</button>
+      </div>
+      <div class="source-panel upload-panel" id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
+        <p id="upload-hint">Choose a .py file or type directly in the Python editor.</p>
+        <input id="upload" type="file" accept=".py,text/x-python" hidden>
+        <button class="button button-upload" id="open-file" type="button" aria-describedby="upload-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/>
+          </svg>
+          Upload File
+        </button>
+      </div>
+      <div class="source-panel" id="examples-panel" role="tabpanel" aria-labelledby="examples-tab" hidden>
+        <div class="example-list" role="group" aria-label="Python example files">
+          <button class="example-option" type="button" data-file="hello.py" aria-pressed="false">hello.py</button>
+          <button class="example-option" type="button" data-file="sumavg.py" aria-pressed="false">sumavg.py</button>
+          <button class="example-option" type="button" data-file="bignumber.py" aria-pressed="false">bignumber.py</button>
+          <button class="example-option" type="button" data-file="listodd.py" aria-pressed="false">listodd.py</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Workspace">
+      <div class="panels">
+        <section class="code-panel" aria-labelledby="python-label">
+          <div class="panel-header">
+            <h2 id="python-label"><span class="language-dot python" aria-hidden="true"></span> Python</h2>
+            <span class="panel-filename" id="source-name"></span>
+          </div>
+          <div class="code-surface">
+            <div class="gutter" aria-hidden="true"><pre id="source-lines">1</pre></div>
+            <div class="code-viewport">
+              <pre class="highlight" aria-hidden="true"><code id="source-highlight"></code></pre>
+              <textarea id="source" aria-label="Python source code" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="32000" wrap="off" placeholder="Enter Python code here…"></textarea>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span id="source-count" class="line-count">0 lines</span>
+          </div>
+        </section>
+        <section class="code-panel" aria-labelledby="pascal-label">
+          <div class="panel-header">
+            <h2 id="pascal-label"><span class="language-dot pascal" aria-hidden="true"></span> Pascal</h2>
+            <div class="output-actions">
+              <span class="panel-filename" id="result-name"></span>
+              <button id="copy" type="button" aria-label="Copy Pascal code" title="Copy Pascal code" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="8" y="8" width="12" height="12" rx="2"/>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                </svg>
+              </button>
+              <button id="download" type="button" aria-label="Download Pascal file" title="Download Pascal file" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M12 4v12m-4-4 4 4 4-4M4 16v4h16v-4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="code-surface">
+            <div class="gutter" aria-hidden="true"><pre id="result-lines">1</pre></div>
+            <div class="code-viewport">
+              <pre class="highlight" aria-hidden="true"><code id="result-highlight"></code></pre>
+              <textarea id="result" aria-label="Generated Pascal code" spellcheck="false" autocomplete="off" wrap="off" placeholder="Click Transpile." readonly></textarea>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span id="result-count" class="line-count">0 lines</span>
+          </div>
+        </section>
+      </div>
+      <div class="statusbar">
+        <p id="status" class="status" role="status" data-state="pending">Loading the Python runtime…</p>
+        <div class="workflow-actions">
+          <button class="button button-primary" id="translate" type="button" disabled>Transpile</button>
+          <button class="button button-secondary" id="run" type="button" aria-controls="comparison" hidden disabled>Run &amp; Compare</button>
+        </div>
+      </div>
+      <noscript><p class="no-script">Enable JavaScript to use the browser transpiler.</p></noscript>
+    </section>
+
+    <section class="comparison" id="comparison" aria-labelledby="comparison-title" hidden>
+      <div class="comparison-header">
+        <h2 id="comparison-title">Execution Results</h2>
+        <p id="comparison-status" class="comparison-status" role="status"></p>
+      </div>
+      <div class="run-outputs" id="run-outputs" aria-busy="false">
+        <section class="run-output" aria-labelledby="python-run-label">
+          <h3 id="python-run-label">Python Output</h3>
+          <pre id="python-stdout" tabindex="0" aria-labelledby="python-run-label"></pre>
+          <p id="python-run-error" class="run-error" hidden></p>
+        </section>
+        <section class="run-output" aria-labelledby="pascal-run-label">
+          <h3 id="pascal-run-label">Pascal Output</h3>
+          <pre id="pascal-stdout" tabindex="0" aria-labelledby="pascal-run-label"></pre>
+          <p id="pascal-run-error" class="run-error" hidden></p>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
